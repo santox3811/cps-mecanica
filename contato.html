@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato e orçamento | CPS Manutenção</title>
+<meta name="description" content="Solicite uma proposta técnica ao Eng. Cleuson Pará da Silva: WhatsApp (41) 99172-8100.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="imagem/logocps.png" alt="CPS Manutenção" height="60"></a>
+<nav aria-label="Principal"><ul class="menu">
+<li><a href="index.html">Início</a></li>
+<li><a href="servicos.html">Serviços</a></li>
+<li><a href="sobre.html">Sobre</a></li>
+<li><a class="menu-cta" href="contato.html" aria-current="page">Solicitar proposta</a></li>
+</ul></nav>
+</div></header>
+
+<main id="main">
+
+<section class="banner">
+<div class="wrap">
+<p class="crumb"><a href="index.html">Início</a> / Contato</p>
+<h1>Solicite uma proposta técnica</h1>
+<p>Informe o serviço e a unidade. Você será atendido diretamente pelo engenheiro responsável.</p>
+</div>
+</section>
+
+<section class="section"><div class="wrap contact">
+
+<form class="form-card" id="f">
+<h2>Pedir orçamento</h2>
+<p class="hint">Preencha e a mensagem abre pronta no WhatsApp.</p>
+<label for="nome">Seu nome</label>
+<input id="nome" placeholder="Nome completo" required>
+<label for="emp">Empresa e cidade</label>
+<input id="emp" placeholder="Ex.: Indústria X, Curitiba/PR" required>
+<label for="srv">Serviço</label>
+<select id="srv">
+<option value="nr13">Inspeção NR-13</option>
+<option value="pmoc">PMOC / climatização / câmaras frias</option>
+<option value="nr12">Segurança em máquinas NR-12</option>
+<option value="nr11">Equipamentos de içamento NR-11</option>
+<option value="laudos">Laudo, vistoria ou perícia</option>
+<option value="consultoria">Consultoria em manutenção</option>
+<option value="outro">Outro</option>
+</select>
+<label for="msg">Detalhes (equipamentos, quantidade, prazo)</label>
+<textarea id="msg" rows="4" placeholder="Descreva o que precisa avaliar"></textarea>
+<button class="btn btn-wa" type="submit">Enviar pelo WhatsApp</button>
+</form>
+
+<div class="info">
+<div class="card"><small>WhatsApp</small><strong>(41) 99172-8100</strong><a class="btn btn-wa" href="https://wa.me/5541991728100">Chamar agora</a></div>
+<div class="card"><small>E-mail</small><strong>eng.cleuson@gmail.com</strong></div>
+<div class="card"><small>Responsável técnico</small><strong>Cleuson Pará da Silva</strong><span>Engenheiro Mecânico · CREA 26470</span></div>
+<div class="card"><small>Atendimento</small><strong>Todo o Brasil</strong><span>Presencial e in company</span></div>
+<div class="card"><small>Para agilizar, informe</small>
+<ul style="margin-top:10px">
+<li>Tipo de equipamento ou ambiente</li>
+<li>Quantidade de itens</li>
+<li>Cidade e unidade</li>
+<li>Prazo desejado</li>
+</ul></div>
+</div>
+
+</div></section>
+
+<script>
+/* Pré-seleciona o serviço quando vem de um botão "Pedir proposta" */
+const srv=document.getElementById('srv');
+const pre=new URLSearchParams(location.search).get('servico');
+if(pre&&[...srv.options].some(o=>o.value===pre)) srv.value=pre;
+
+/* Monta a mensagem e abre o WhatsApp */
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  const servico=srv.options[srv.selectedIndex].text;
+  const texto='Olá! Meu nome é '+nome.value+' ('+emp.value+'). Preciso de: '+servico+'. '+msg.value;
+  window.open('https://wa.me/5541991728100?text='+encodeURIComponent(texto),'_blank');
+});
+</script>
+
+</main>
+
+<footer class="site-footer"><div class="wrap footer-grid">
+<div><img src="imagem/logocps.png" alt="CPS Manutenção"><p>Engenharia Mecânica · Atendimento em todo o Brasil</p></div>
+<div><b>Contato</b><a href="https://wa.me/5541991728100">WhatsApp (41) 99172-8100</a><a href="mailto:eng.cleuson@gmail.com">eng.cleuson@gmail.com</a></div>
+<div><b>Responsável técnico</b><p>Cleuson Pará da Silva<br>Engenheiro Mecânico · CREA 26470</p></div>
+</div></footer>
+
+<a class="float-wa" href="https://wa.me/5541991728100?text=Olá! Gostaria de solicitar uma proposta técnica." aria-label="Falar no WhatsApp">WhatsApp</a>
+</body>
+</html>
